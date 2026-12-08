@@ -1,13 +1,13 @@
 # aiharness
 
-            image: ghcr.io/minshhh4/aiharness:latest
+[![ci](https://github.com/minshhh4/aiharness/actions/workflows/ci.yml/badge.svg)](https://github.com/minshhh4/aiharness/actions)
 
-A **cloud-native LLM evaluation harness**. Define test suites in YAML, run them against any model
+A cloud-native LLM evaluation harness**. Define test suites in YAML, run them against any model
 provider with bounded concurrency, retries and timeouts, score the outputs, and track results
 through a REST API with Prometheus metrics. Runs as a CLI (great as a CI quality gate) or as a
 containerised service on Kubernetes.
 
-## Architecture
+ Architecture
 
 ```mermaid
 flowchart LR
@@ -66,7 +66,7 @@ curl localhost:8000/v1/suites                     # available suites + scorers
 curl localhost:8000/metrics                       # Prometheus
 ```
 
-If `HARNESS_API_TOKEN` is set, send `Authorization: Bearer <token>` on `/v1/*`
+If `HARNESS_API_TOKEN` is set, send `Authorization: Bearer <token>` on `/v1/`
 (`/healthz`, `/readyz`, `/metrics` stay open for probes and scrapers).
 
 ## Writing a suite
