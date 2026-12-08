@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aiharness-config
+data:
+  HARNESS_DEFAULT_PROVIDER: "mock"
+  HARNESS_DEFAULT_MODEL: "claude-sonnet-4-5"
+  HARNESS_CONCURRENCY: "4"
+  HARNESS_MAX_RETRIES: "3"
+  HARNESS_TIMEOUT_S: "30"
+  HARNESS_LOG_LEVEL: "INFO"

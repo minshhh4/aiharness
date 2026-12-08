@@ -1,0 +1,35 @@
+name: basic
+description: Smoke-test suite covering factual recall, arithmetic and structured output.
+cases:
+  - id: capital-france
+    prompt: What is the capital of France?
+    scorer: contains
+    expected: Paris
+  - id: addition
+    prompt: What is 2 + 2? Answer with just the number.
+    scorer: numeric
+    expected: "4"
+  - id: multiplication
+    prompt: What is 17 * 3?
+    scorer: numeric
+    expected: "51"
+  - id: largest-planet
+    prompt: Which is the largest planet in the Solar System?
+    scorer: contains
+    expected: Jupiter
+  - id: gold-symbol
+    prompt: What is the chemical symbol for gold? Reply with the symbol only.
+    scorer: exact_match
+    expected: Au
+  - id: http-404
+    prompt: Which HTTP status code means "not found"?
+    scorer: regex
+    expected: '\b404\b'
+  - id: json-output
+    prompt: 'Return ONLY a JSON object with keys "name" and "age".'
+    scorer: json_valid
+    expected: name,age
+  - id: out-of-knowledge
+    prompt: Who wrote the novel Hamlet?
+    scorer: contains
+    expected: Shakespeare

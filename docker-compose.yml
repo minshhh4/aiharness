@@ -1,0 +1,17 @@
+services:
+  harness:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      HARNESS_API_TOKEN: ${HARNESS_API_TOKEN:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - harness-data:/data
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    ports: ["9090:9090"]
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on: [harness]
+volumes:
+  harness-data:
