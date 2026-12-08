@@ -1,6 +1,6 @@
 # aiharness
 
-[![ci](https://github.com/YOUR_GH_USER/aiharness/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_GH_USER/aiharness/actions)
+            image: ghcr.io/minshhh4/aiharness:latest
 
 A **cloud-native LLM evaluation harness**. Define test suites in YAML, run them against any model
 provider with bounded concurrency, retries and timeouts, score the outputs, and track results
@@ -24,19 +24,19 @@ flowchart LR
 
 ## Features
 
-- **Async runner**: bounded concurrency, per-call timeouts, exponential backoff with jitter on
+- Async runner: bounded concurrency, per-call timeouts, exponential backoff with jitter on
   retryable errors only (429/5xx/transport), fail-fast on 4xx.
-- **Pluggable providers and scorers**: add a provider by subclassing `Provider`, a scorer with
+- Pluggable providers and scorers**: add a provider by subclassing `Provider`, a scorer with
   `@scorer("name")`.
-- **REST API**: async runs (202 + polling), bearer-token auth, strict suite-name validation
+- **REST API: async runs (202 + polling), bearer-token auth, strict suite-name validation
   (no path traversal), request IDs, structured JSON logs.
-- **Observability**: Prometheus counters/histograms (`harness_cases_total`,
+  Observability: Prometheus counters/histograms (`harness_cases_total`,
   `harness_case_latency_seconds`, `harness_retries_total`, `harness_runs_in_progress`).
-- **Kubernetes-ready**: liveness/readiness probes, graceful shutdown, non-root, read-only root FS,
+- Kubernetes-ready: liveness/readiness probes, graceful shutdown, non-root, read-only root FS,
   dropped capabilities, PodDisruptionBudget, kustomize, opt-in HPA.
-- **CI/CD**: GitHub Actions (lint, tests on 3.11/3.12, eval quality gate, multi-stage Docker build
+- CI/CD: GitHub Actions (lint, tests on 3.11/3.12, eval quality gate, multi-stage Docker build
   pushed to GHCR).
-- **Runs offline**: the mock provider makes the whole stack testable with no API key.
+- Runs offline: the mock provider makes the whole stack testable with no API key.
 
 ## Quickstart
 
